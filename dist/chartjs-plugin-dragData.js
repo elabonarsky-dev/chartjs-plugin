@@ -1,7 +1,7 @@
 /*!
  * chartjs-plugin-dragData.js
  * http://chartjs.org/
- * Version: 0.0.1
+ * Version: 0.0.2
  * 
  * Copyright 2017 Christoph Pahmeyer
  * Released under the MIT license
@@ -91,7 +91,7 @@
 				var e = _d3Selection.event.sourceEvent;
 				var datasetIndex = element['_datasetIndex'];
 				var index = element['_index'];
-				var value = chartInstance.scales[scale].getValueForPixel(e.clientY);
+				var value = chartInstance.scales[scale].getValueForPixel(e.clientY - chartInstance.canvas.getBoundingClientRect().top);
 				chartInstance.data.datasets[datasetIndex].data[index] = value;
 				chartInstance.update(0);
 				if (typeof callback === 'function') callback(e, datasetIndex, index, value);
